@@ -13,6 +13,7 @@ tools/prefetch.py      download model and dataset
 tools/check_env.py     print versions and GPUs (runs at the start of every job)
 src/train.py           LoRA fine-tuning on all GPUs of the node
 src/predict.py         test the base or fine-tuned model (1 GPU)
+tools/jupyter.slurm    start JupyterLab on a GPU node (Arrhenius, optional)
 container/finetuning.def  recipe of the container image used on Arrhenius
 run_<cluster>.slurm    job script per cluster
 ```
@@ -106,6 +107,19 @@ Use your own data: make `tools/prefetch.py` save a dataset with columns `image`,
 With `--mlflow`, `train.py` records the settings, the loss, learning rate and speed every 10 steps, the validation loss and exact match after every epoch, and at the end the training time, GPU-hours, peak GPU memory and `history.json`. Runs go to `mlflow.db` in the repo folder. MLflow is in the Arrhenius image; in a venv, do `pip install mlflow==3.18.1` first.
 
 On Arrhenius, `sbatch run_arrhenius.slurm --mlflow` also starts the MLflow viewer during the job; `grep -A2 "MLflow viewer" logs/*_<jobid>.out` prints the `ssh` command to run on your computer, and the address to open. The viewer stops with the job. To compare runs afterwards, copy `mlflow.db` to your computer and run `mlflow ui --backend-store-uri sqlite:///mlflow.db` (same MLflow version). The viewer has no login: while it runs, other users of the cluster could open it.
+
+## JupyterLab on a GPU node (optional)
+
+To work in notebooks with the same packages and a GPU, start JupyterLab as a job, from the repo folder:
+
+```bash
+sbatch tools/jupyter.slurm
+grep -A3 "JupyterLab:" logs/jupyter_<jobid>.out
+```
+
+Run the printed `ssh` command on your computer, then open the printed address; it contains the login token. The session runs for at most 1 hour (`#SBATCH -t`) and uses GPU hours the whole time, so stop it when you are done: `scancel <jobid>`.
+The token is written to the job log, which other members of your project can read.
+JupyterLab is in the container image; with a venv, install it first (`pip install jupyterlab==4.6.7`, on a GPU node) and submit with `VENV= venv-arrhenius sbatch tools/jupyter slurm`.
 
 ## Expected result
 

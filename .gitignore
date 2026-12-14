@@ -12,3 +12,4 @@ mlflow.db
 mlruns/
 *.sif
 build_*.out
+.ipynb_checkpoints/
