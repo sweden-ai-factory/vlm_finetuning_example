@@ -1,7 +1,11 @@
-torch>=2.2.0
-torchvision
-transformers>=4.45.0
-accelerate>=0.25.0
-datasets>=2.18.0
-peft>=0.13.0
-pillow
+# Tested on Arrhenius (GH200), Python 3.13.5, 2026-12-14.
+# torch and torchvision come from the CUDA index, see README:
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+transformers==5.27.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+tokenizers==0.23.3
+pillow==13.0.0
+# optional, only needed for --mlflow:
+# mlflow==3.18.1

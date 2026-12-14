@@ -8,3 +8,7 @@ outputs/*
 !outputs/.gitkeep
 logs/*
 !logs/.gitkeep
+mlflow.db
+mlruns/
+*.sif
+build_*.out
